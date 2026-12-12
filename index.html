@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>夜号工作台 · 天文社观察游记</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app/index.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主内容</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <h1>夜号工作台</h1>
+      </div>
+      <p class="tagline">按固定地方时差编号的观察游记 · 全程世界时录入</p>
+      <div class="meter" id="payload-meter" title="首次点亮台站索引时为程序运来的脚本字节">
+        <span class="meter-label">索引载入</span>
+        <span class="meter-value" id="payload-value">—</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- INDEX VIEW -->
+      <section id="view-index" class="view" aria-labelledby="index-title">
+        <div class="view-head">
+          <h2 id="index-title">台站索引</h2>
+          <p class="hint">
+            选择台站进入工作台，或直接整体查看。台站相对世界时的时差固定，不随夏令时变化。
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn primary" id="open-workspace">进入工作台（全部台站）</button>
+          <button type="button" class="btn" id="rotate-tables">轮换 20 份台站表并清理（自检）</button>
+          <span class="selfcheck" id="rotate-result" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="cards" id="station-list" aria-label="台站列表"></div>
+
+        <details class="notes">
+          <summary>规则与核对要点</summary>
+          <ul>
+            <li>夜号 = 刚过去的当地正午的公历日期；正午整点算当天。</li>
+            <li>一夜从当地正午运行到次日当地正午，因此跨年零点前后两篇游记同属一夜（同一观测季）。</li>
+            <li>时差可为负半小时、正四十五分钟等；结果与浏览器所在时区无关。</li>
+            <li>截稿按“站 + 夜号”各自独立；隔站同夜不受影响，已收篇目保留投稿当时的站与时区快照。</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- WORKSPACE VIEW (mounted on demand) -->
+      <section id="view-workspace" class="view" hidden aria-labelledby="workspace-title">
+        <div class="view-head">
+          <h2 id="workspace-title">工作台</h2>
+          <p class="hint" id="workspace-sub"></p>
+        </div>
+        <div id="workspace-root"></div>
+      </section>
+    </main>
+
+    <template id="station-card-template">
+      <article class="card">
+        <div class="card-top">
+          <h3 class="card-name"></h3>
+          <span class="badge offset"></span>
+        </div>
+        <p class="card-region"></p>
+        <button type="button" class="btn small enter">在此台工作</button>
+      </article>
+    </template>
+  </body>
+</html>

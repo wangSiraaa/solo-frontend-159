@@ -1,0 +1,17 @@
+{
+  "name": "night-number-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "天文社观察游记按夜编号工作台（世界时录入、分站夜号、截稿与季节日历）",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node scripts/serve.js",
+    "e2e": "node tests/e2e.gate.mjs",
+    "probe:timezone": "node tests/timezone.probe.mjs",
+    "probe:memory": "node tests/memory.probe.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
